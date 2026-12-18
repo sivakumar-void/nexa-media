@@ -1,0 +1,14 @@
+services:
+  nexa:
+    build:
+      context: .
+      args:
+        VITE_API_BASE: ${VITE_API_BASE:-}
+    ports: ["${PORT:-7860}:${PORT:-7860}"]
+    env_file: [{ path: .env, required: false }]
+    environment:
+      PORT: ${PORT:-7860}
+    volumes: ["nexa-data:/data"]
+    restart: unless-stopped
+volumes:
+  nexa-data:

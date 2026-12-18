@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --bg:#080B14; --card:#111827; --ink:#FFFFFF; --muted:#9CA3AF; --line:rgba(255,255,255,.08); --glass:rgba(17,24,39,.65); }
+:root.light { --bg:#F5F6FB; --card:#FFFFFF; --ink:#0F172A; --muted:#64748B; --line:rgba(15,23,42,.10); --glass:rgba(255,255,255,.75); }
+
+html { scroll-behavior: smooth; }
+body { @apply bg-bg text-ink font-sans antialiased; min-height: 100vh; }
+body::before {
+  content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background: radial-gradient(600px 400px at 15% 0%, rgba(139,92,246,.22), transparent 60%),
+              radial-gradient(600px 400px at 90% 10%, rgba(6,182,212,.16), transparent 60%);
+}
+
+@layer components {
+  .glass { background: var(--glass); border:1px solid var(--line); backdrop-filter: blur(14px); @apply rounded-2xl; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed active:scale-[.98]; }
+  .btn-primary { @apply btn bg-nexa-gradient text-white shadow-glow hover:brightness-110; }
+  .btn-ghost { @apply btn border border-line text-ink hover:bg-white/5; }
+  .field { @apply w-full rounded-xl border border-line bg-black/20 px-4 py-3 text-sm text-ink placeholder:text-muted outline-none focus:border-primary focus:ring-2 focus:ring-primary/30; }
+  .label { @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-muted; }
+  .gradient-text { @apply bg-nexa-gradient bg-clip-text text-transparent; }
+}
+audio { width: 100%; }
+input[type=range] { accent-color: #8B5CF6; }

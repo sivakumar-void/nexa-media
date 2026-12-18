@@ -1,0 +1,43 @@
+# dependencies / build
+node_modules/
+frontend/dist/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.cache/
+# runtime data & generated media
+backend/uploads/*
+backend/outputs/*
+!backend/uploads/.gitkeep
+!backend/outputs/.gitkeep
+/data/
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.m4v
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# temp / logs / OS / IDE
+*.log
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.git
+Dockerfile
+docker-compose.yml
+README.md
